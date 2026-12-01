@@ -14,7 +14,7 @@ keywords = ["helm", "kubernetes", "codegen", "openapi", "iac"]
 pedantic = "warn"
 
 [dependencies]
-iac-forge = { version = "0.1", optional = true }
+iac-forge = { version = "0.2.1", optional = true }
 schemars = { version = "0.8", optional = true }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
@@ -31,6 +31,7 @@ required-features = ["backend"]
 
 [dev-dependencies]
 tempfile = "3"
+toml = "1"
 
 [profile.release]
 codegen-units = 1
