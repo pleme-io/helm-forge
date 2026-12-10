@@ -29,6 +29,10 @@ values-schema = ["dep:schemars"]
 name = "integration"
 required-features = ["backend"]
 
+[[test]]
+name = "noop_marker"
+required-features = ["backend"]
+
 [dev-dependencies]
 tempfile = "3"
 toml = "1"

@@ -1,4 +1,4 @@
-use iac_forge::{IacResource, IacType, to_kebab_case};
+use iac_forge::{IacAttribute, IacResource, IacType, to_kebab_case};
 
 use crate::traits::{AttributeFilter, DefaultAttributeFilter};
 
@@ -6,6 +6,10 @@ use crate::traits::{AttributeFilter, DefaultAttributeFilter};
 /// be rendered via `toJson | quote` rather than plain `quote`.
 fn is_collection_type(iac_type: &IacType) -> bool {
     matches!(iac_type, IacType::List(_) | IacType::Set(_) | IacType::Map(_) | IacType::Object { .. })
+}
+
+fn sent(attrs: Vec<&IacAttribute>) -> Vec<&IacAttribute> {
+    attrs.into_iter().filter(|a| a.is_sent()).collect()
 }
 
 /// Generate `_helpers.tpl` that delegates to pleme-lib.
@@ -137,7 +141,7 @@ pub fn generate_prometheusrule_template(resource: &IacResource) -> String {
 #[must_use]
 pub fn generate_configmap_template(resource: &IacResource) -> String {
     let filter = DefaultAttributeFilter;
-    let config_attrs = filter.config_attributes(resource);
+    let config_attrs = sent(filter.config_attributes(resource));
 
     if config_attrs.is_empty() {
         return String::new();
@@ -182,7 +186,7 @@ pub fn generate_configmap_template(resource: &IacResource) -> String {
 #[must_use]
 pub fn generate_secret_template(resource: &IacResource) -> String {
     let filter = DefaultAttributeFilter;
-    let secret_attrs = filter.secret_attributes(resource);
+    let secret_attrs = sent(filter.secret_attributes(resource));
 
     if secret_attrs.is_empty() {
         return String::new();

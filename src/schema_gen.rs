@@ -78,6 +78,13 @@ fn build_section_schema(attrs: &[&IacAttribute]) -> Value {
             }
         }
 
+        if let (Some(message), Value::Object(obj)) =
+            (attr.deprecation_message(), &mut field_schema)
+        {
+            obj.insert("deprecated".into(), Value::Bool(true));
+            obj.insert("description".into(), Value::String(message));
+        }
+
         // Add minLength: 1 for required string attributes.
         if attr.required && matches!(attr.iac_type, IacType::String) {
             if let Value::Object(ref mut obj) = field_schema {

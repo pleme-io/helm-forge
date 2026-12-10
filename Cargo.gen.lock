@@ -2,7 +2,7 @@
   "schema_version": 2,
   "cargo_lock_sha256": "286b9490c72dbb8feffaa8aa32bb933888991d6326334049915656adb00a3966",
   "manifest_sha256": {
-    "Cargo.toml": "ff5178e39d68689d790fe7c807ec595b826c704ced8479e031ad71a2aa4e678f"
+    "Cargo.toml": "dbcc52df07625d7a325b678fd2b706425813b978b392caf16bb6edddeabe4867"
   },
   "target_resolves": {
     "base": {
