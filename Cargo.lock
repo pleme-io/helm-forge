@@ -127,9 +127,8 @@ dependencies = [
 
 [[package]]
 name = "iac-forge"
-version = "0.2.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0a374337acf6cb47784e720e54b6c7a693d9a17200c2ad46edfa22241322ce7d"
+version = "0.2.3"
+source = "git+https://github.com/pleme-io/iac-forge?rev=63a442e5716a68816790651d4a5528503e0dc7ab#63a442e5716a68816790651d4a5528503e0dc7ab"
 dependencies = [
  "blake3",
  "meimei",
